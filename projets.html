@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes projets · Léo Blondel</title>
+<meta name="description" content="Les projets de Léo Blondel, présentés dans un tunnel d'écrans qui tourne au défilement.">
+<meta property="og:title" content="Léo Blondel · Mes projets">
+<meta property="og:description" content="Étudiant en BUT TC, en recherche de stage dès le 15 mars 2027. Contenu pour McDonald's France chez BBDO Paris, projets e-commerce.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://seetroly.github.io/leo-blondel1.github.io/apercu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♥</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="v2.css">
+<style>
+/* Page « Mes projets » : un zoetrope, tambour tapissé d'écrans.
+   Le scroll fait descendre la caméra dans le tambour, puis chaque projet se décroche du mur. */
+body{background:#000}
+.nav{background:rgba(10,11,14,.6)}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;z-index:0}
+#track{height:1000vh}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.6) 100%)}
+.z-hero{position:fixed;inset:64px 0 0;display:grid;place-items:center;text-align:center;pointer-events:none;z-index:2;padding:0 var(--pad)}
+.z-hero h1{font-size:clamp(4rem,14vw,11rem);text-shadow:0 6px 50px rgba(0,0,0,.7)}
+.z-hero p{margin:1rem auto 0;color:#fff;text-shadow:0 2px 18px #000;max-width:30em}
+.z-hero small{display:block;margin-top:2rem;color:var(--muted);font-size:.9rem}
+.cap{position:fixed;left:var(--pad);top:40%;width:min(340px,82vw);pointer-events:none;z-index:2;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s var(--ease)}
+.cap.on{opacity:1;transform:none}
+.cap h2{font-size:clamp(2.2rem,4.4vw,3.6rem);text-shadow:0 2px 30px #000}
+.cap p{margin:.8rem 0 0;color:#fff;font-size:1rem;text-shadow:0 1px 14px #000}
+#proj{position:fixed;left:var(--pad);bottom:max(5vh,24px);width:min(440px,90vw);z-index:2;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s var(--ease);pointer-events:none}
+#proj.on{opacity:1;transform:none;pointer-events:auto}
+#proj .n{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#proj .who{display:block;font-size:.9rem;color:var(--soft);margin-top:.2rem}
+#proj h2{font-size:clamp(2.6rem,5.6vw,4.4rem);margin:.35rem 0 .6rem;text-shadow:0 2px 30px #000}
+#proj .m{display:flex;align-items:baseline;gap:.5em;flex-wrap:wrap;margin:0 0 .2rem;color:#fff}
+#proj .m strong{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;font-stretch:75%;color:var(--like);white-space:nowrap}
+#proj .r{margin:0 0 1.1rem;color:var(--muted);font-size:.95rem}
+#proj .btn{min-height:44px}
+.dots{position:fixed;right:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:2;opacity:0;transition:opacity .4s}
+.dots.on{opacity:1}
+.dots button{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer;position:relative}
+.dots button::after{content:"";position:absolute;inset:-16px}
+.dots button[aria-current="true"]{background:var(--like)}
+@media(max-width:600px){.cap{top:auto;bottom:20vh}#proj{bottom:20px}.dots{right:10px}}
+@media(prefers-reduced-motion:reduce){.cap,#proj{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Menu principal"><div class="wrap"><a class="brand" href="index.html">Léo Blondel</a><ul><li><a href="index.html">Accueil</a></li><li><a href="projets.html" aria-current="page">Mes projets</a></li><li><a href="realisations.html">Réalisations</a></li><li><a href="a-propos.html">À propos</a></li></ul></div></nav>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vig"></div>
+
+<header class="z-hero"><div>
+  <h1>Mes projets</h1>
+  <p>Contenus pour McDonald's France chez BBDO Paris, boutiques en ligne, sites. Tout tourne ici.</p>
+  <small>Faites défiler</small>
+</div></header>
+
+<div class="cap" data-a=".07" data-b=".21"><h2>Chaque écran est une réalisation.</h2><p>Posts, vidéos, sites : tout ce que j'ai produit tapisse le mur.</p></div>
+<div class="cap" data-a=".23" data-b=".38"><h2>Faites défiler, ils tournent avec vous.</h2><p>Plus vous allez vite, plus le tambour s'emballe.</p></div>
+<div class="cap" data-a=".40" data-b=".54"><h2>Décrochez-en un du mur.</h2><p>Touchez un écran pour ouvrir le projet.</p></div>
+
+<section id="proj" aria-live="polite">
+  <span class="n" id="pn"></span>
+  <span class="who" id="pw"></span>
+  <h2 id="pt"></h2>
+  <p class="m" id="pm"></p>
+  <p class="r" id="pr"></p>
+  <a class="btn primary" href="realisations.html" id="pl">Lire l'étude de cas</a>
+</section>
+<nav class="dots" id="dots" aria-label="Aller à un projet"></nav>
+
+<div id="track"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+// ===== Projets mis en avant, dans l'ordre du défilement =====
+const PROJECTS = [
+  {img:'commentaire-tiktok.jpg', name:'Commentaire TikTok', who:'McDonald\'s France · BBDO Paris', metric:'421 500', unit:'likes, le plus liké du compte', role:'Veille, rédaction', href:'realisations.html#commentaire'},
+  {img:'bigmac-1.jpg', name:'Big Mac sans rien', who:'McDonald\'s France · BBDO Paris', metric:'8,7 M', unit:'de vues sur TikTok', role:'Co-produit avec l\'équipe', href:'realisations.html#bigmac'},
+  {img:'pov-frites-poster.jpg', name:'Vidéos coulisses', who:'McDonald\'s France · BBDO Paris', metric:'4,7 M', unit:'de vues sur trois vidéos TikTok', role:'Idée, montage, son', href:'realisations.html#videos'},
+  {img:'facebook-fete-des-peres.jpg', name:'Fête des pères', who:'McDonald\'s France · BBDO Paris', metric:'320 000', unit:'vues sur TikTok', role:'Création', href:'realisations.html#facebook'},
+  {img:'x-kitkat.jpg', name:'Post KitKat', who:'McDonald\'s France · BBDO Paris', metric:'294 000', unit:'vues sur X', role:'Veille, rédaction, co-réalisé', href:'realisations.html#kitkat'},
+  {img:'reactif-yamal.jpg', name:'Post Lamine Yamal', who:'McDonald\'s France · BBDO Paris', metric:'278 000', unit:'vues sur X', role:'Veille, rédaction', href:'realisations.html#foot'},
+  {img:'insta-chaton.jpg', name:'Carrousel « post supprimé »', who:'McDonald\'s France · BBDO Paris', metric:'52 000', unit:'likes sur Instagram', role:'Veille de tendances, création', href:'realisations.html#tendance'},
+  {img:'fingerlock-tiktok.jpg', name:'FingerLock', who:'TikTok Shop · projet avec un associé', metric:'250 000', unit:'vues en 5 jours', role:'Idée, tournage, montage', href:'realisations.html#fingerlock'},
+  {img:'teen-gains.jpg', name:'Teen Gains', who:'Projet personnel', metric:'', unit:'', role:'Site WordPress, articles SEO', href:'realisations.html#autres'}
+];
+// Écrans en plus sur le mur (p = projet ouvert au clic)
+const EXTRA = [
+  {img:'x-strasbourg.jpg', p:5}, {img:'croque-mcdo-poster.jpg', p:2}, {img:'pov-journee-poster.jpg', p:2},
+  {img:'pov-preparation-poster.jpg', p:2}, {img:'insta-communique.jpg', p:6}, {img:'bigmac-2.jpg', p:1},
+  {img:'snap-nuggets-1.jpg', p:-1}, {img:'decryptage-kitkat-poster.jpg', p:4}, {img:'affiches-poster.jpg', p:2}
+];
+const IMG_DIR = '../';            // chemin vers les images (mettre '' si la page est à la racine)
+const N = PROJECTS.length;
+const SHOW = 0.56;                // part du scroll où commence la présentation des projets
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LIKE = '#FF4766';
+
+// ===== Écrans : chaque image est posée sur un canvas 16:10 =====
+const W = 768, H = 480;
+const screens = PROJECTS.map((P,i) => ({img:P.img, p:i})).concat(EXTRA);
+for (const s of screens){
+  s.canvas = document.createElement('canvas'); s.canvas.width = W; s.canvas.height = H;
+  const g = s.canvas.getContext('2d'); g.fillStyle = '#1C2027'; g.fillRect(0,0,W,H);
+}
+function paint(s, im){
+  const g = s.canvas.getContext('2d');
+  const cover = Math.max(W/im.width, H/im.height) * 1.15;
+  g.save(); g.filter = 'blur(22px)';
+  g.drawImage(im, (W - im.width*cover)/2, (H - im.height*cover)/2, im.width*cover, im.height*cover);
+  g.restore();
+  g.fillStyle = 'rgba(12,14,18,.55)'; g.fillRect(0,0,W,H);
+  const fit = Math.min((W-36)/im.width, (H-36)/im.height);
+  const w = im.width*fit, h = im.height*fit;
+  g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 30;
+  g.drawImage(im, (W-w)/2, (H-h)/2, w, h);
+  for (const t of s.tex) t.needsUpdate = true;
+}
+
+// ===== Scène =====
+const cv = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000);
+const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 200);
+const aniso = renderer.capabilities.getMaxAnisotropy();
+for (const s of screens){
+  const wall = new THREE.CanvasTexture(s.canvas); wall.anisotropy = aniso; wall.wrapS = THREE.RepeatWrapping; wall.repeat.x = -1;
+  const flat = new THREE.CanvasTexture(s.canvas); flat.anisotropy = aniso;
+  s.tex = [wall, flat];
+  const im = new Image(); im.onload = () => paint(s, im); im.src = IMG_DIR + s.img;
+}
+
+// Tambour : anneaux de panneaux courbes
+const R = 9, ROWS = innerWidth < 600 ? 9 : 11, COLS = 16, PH = 2.2, GAP = 0.24, STEP = PH + GAP;
+const arc = (Math.PI*2/COLS) * 0.93;
+const panelGeo = new THREE.CylinderGeometry(R, R, PH, 10, 1, true, -arc/2, arc);
+const rows = [], walls = [];
+for (let r=0; r<ROWS; r++){
+  const row = new THREE.Group(); row.position.y = 0.25 + PH/2 + r*STEP;
+  row.userData.dir = r % 2 ? 1 : -1; row.rotation.y = r * 0.37;
+  for (let c=0; c<COLS; c++){
+    const s = screens[(r*5 + c*7) % screens.length];
+    const m = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({map:s.tex[0], side:THREE.BackSide}));
+    m.rotation.y = c * Math.PI*2/COLS; m.userData.p = s.p;
+    row.add(m); walls.push(m);
+  }
+  scene.add(row); rows.push(row);
+}
+const TOP = 0.25 + ROWS*STEP;
+
+// Sol bleu lumineux
+const fc = document.createElement('canvas'); fc.width = fc.height = 512; const fg = fc.getContext('2d');
+const rg = fg.createRadialGradient(256,256,10,256,256,256);
+rg.addColorStop(0,'#4d7bff'); rg.addColorStop(.55,'#1f4bff'); rg.addColorStop(1,'#0a1c8f');
+fg.fillStyle = rg; fg.fillRect(0,0,512,512);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(R, 64), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(fc)}));
+floor.rotation.x = -Math.PI/2; scene.add(floor);
+
+// Silhouette
+const dark = new THREE.MeshBasicMaterial({color:0x050608});
+const fig = new THREE.Group();
+const coat = new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.27,1.35,14), dark); coat.position.y = 0.78;
+const sh = new THREE.Mesh(new THREE.SphereGeometry(0.24,14,10), dark); sh.scale.set(1,0.45,0.7); sh.position.y = 1.42;
+const head = new THREE.Mesh(new THREE.SphereGeometry(0.12,14,10), dark); head.position.y = 1.64;
+const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.1,0.3,10), dark); legs.position.y = 0.12;
+const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.6, 32), new THREE.MeshBasicMaterial({color:0x000000, transparent:true, opacity:.45}));
+shadow.rotation.x = -Math.PI/2; shadow.scale.set(0.7,1.6,1); shadow.position.set(0,0.01,0.7);
+fig.add(coat, sh, head, legs, shadow); fig.position.set(0.55, 0, 2.4); scene.add(fig);
+
+// Écran décroché au premier plan
+const feat = new THREE.Group();
+const fMat = new THREE.MeshBasicMaterial({transparent:true, opacity:0});
+const bMat = new THREE.MeshBasicMaterial({transparent:true, opacity:0, color:LIKE});
+const fPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.6,1), fMat);
+const fBorder = new THREE.Mesh(new THREE.PlaneGeometry(1.63,1.03), bMat); fBorder.position.z = -0.01;
+feat.add(fBorder, fPlane); scene.add(feat);
+
+// Orientations de début (plongée) et de fin (hauteur d'homme)
+const tmp = new THREE.PerspectiveCamera();
+const START = new THREE.Vector3(0, TOP + 9, 0.01), END = new THREE.Vector3(0, 2.2, 6), LOOK = new THREE.Vector3(0, 3.2, -9);
+tmp.up.set(0,0,-1); tmp.position.copy(START); tmp.lookAt(0,0,0); const q0 = tmp.quaternion.clone();
+tmp.up.set(0,1,0); tmp.position.copy(END); tmp.lookAt(LOOK); const q1 = tmp.quaternion.clone();
+
+// ===== Interface =====
+const $ = id => document.getElementById(id);
+const caps = [...document.querySelectorAll('.cap')], hero = document.querySelector('.z-hero'), proj = $('proj'), dots = $('dots');
+dots.innerHTML = PROJECTS.map((P,i) => `<button type="button" aria-label="${P.name}" data-i="${i}"></button>`).join('');
+const dotEls = [...dots.children];
+const pad = n => String(n).padStart(2,'0');
+function showProject(i){
+  const P = PROJECTS[i];
+  $('pn').textContent = pad(i+1) + ' / ' + pad(N);
+  $('pw').textContent = P.who; $('pt').textContent = P.name; $('pr').textContent = P.role;
+  $('pm').innerHTML = P.metric ? `<strong>${P.metric}</strong><span>${P.unit}</span>` : '';
+  $('pl').href = P.href;
+  dotEls.forEach((d,j) => d.setAttribute('aria-current', j === i));
+}
+const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
+const goTo = i => scrollTo({top: (SHOW + (i + 0.5)/N*(1-SHOW)) * maxScroll(), behavior: reduce ? 'auto' : 'smooth'});
+dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) goTo(+b.dataset.i); });
+
+function resize(){
+  renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+  const d = 6.2, vh = 2*d*Math.tan(camera.fov*Math.PI/360), vw = vh*camera.aspect;
+  feat.userData.s = Math.min(4.6, vw*0.84) / 1.6;
+  feat.userData.y = camera.aspect < 0.8 ? 3.95 : 3.7;
+}
+addEventListener('resize', resize); resize();
+
+// Toucher un écran → ouvrir ce projet
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let down = null;
+cv.addEventListener('pointerdown', e => { down = {x:e.clientX, y:e.clientY}; });
+cv.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX-down.x, e.clientY-down.y) > 8) return;
+  ndc.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(walls)[0];
+  if (hit && hit.object.userData.p >= 0) goTo(hit.object.userData.p);
+});
+let mx = 0, my = 0;
+addEventListener('pointermove', e => { mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; });
+
+// ===== Boucle =====
+const clamp = (x,a=0,b=1) => Math.min(b, Math.max(a, x));
+const ss = (a,b,x) => { const t = clamp((x-a)/(b-a)); return t*t*(3-2*t); };
+const ease = t => t<.5 ? 4*t*t*t : 1 - (-2*t+2)**3/2;
+let p = clamp(scrollY / maxScroll()), prevT = p, spin = 0, cur = -2, k = 0, last = performance.now();
+
+function frame(now){
+  const dt = Math.min(0.05, (now - last)/1000); last = now;
+  const target = clamp(scrollY / maxScroll());
+  const vel = target - prevT; prevT = target;
+  p += (target - p) * (reduce ? 1 : 0.08);
+
+  const t = clamp(p / SHOW), e = ease(t);
+  camera.position.set(0, START.y + (END.y - START.y)*e, START.z + (END.z - START.z)*ss(0.55,1,t));
+  camera.quaternion.copy(q0).slerp(q1, ss(0.42,1,t));
+  const par = ss(0.8,1,t) * (reduce ? 0 : 1);
+  camera.position.x += mx*0.6*par; camera.position.y -= my*0.3*par;
+
+  spin += (vel*60 - spin) * 0.1;
+  const base = reduce ? 0 : 0.08;
+  for (const row of rows) row.rotation.y += row.userData.dir * (base + Math.min(1.5, Math.abs(spin))*2) * dt;
+
+  hero.style.opacity = 1 - ss(0.01, 0.06, p);
+  for (const c of caps) c.classList.toggle('on', p > +c.dataset.a && p < +c.dataset.b);
+
+  const idx = p < SHOW ? -1 : Math.min(N-1, Math.floor((p - SHOW)/(1 - SHOW)*N));
+  if (idx !== cur){
+    cur = idx; k = 0;
+    if (idx >= 0){ showProject(idx); fMat.map = screens[idx].tex[1]; fMat.needsUpdate = true; }
+  }
+  proj.classList.toggle('on', idx >= 0); dots.classList.toggle('on', idx >= 0);
+  k += ((idx >= 0 ? 1 : 0) - k) * (reduce ? 1 : 0.09);
+  const s = feat.userData.s * (0.55 + 0.45*k);
+  feat.scale.set(s, s, s);
+  feat.position.set(0, feat.userData.y - (1-k)*0.6, -8.4 + 8.4*k);
+  feat.lookAt(camera.position);
+  fMat.opacity = k; bMat.opacity = k*0.95;
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
