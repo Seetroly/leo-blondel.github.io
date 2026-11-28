@@ -1,3 +1,22 @@
 /* Ajouts de la version 2 : le menu a un lien de plus */
 .nav ul a{white-space:nowrap}
 @media(max-width:600px){.nav ul{gap:16px;font-size:.95rem}}
+
+/* Version 2 : style plat, fond noir, sans relief (neumorphisme retiré) */
+:root{--base:#0E1014;--deep:#08090B;--line:#24272E;--raised:none;--raised-sm:none;--inset:none;--surface:#15181D}
+.nav{background:rgba(14,16,20,.86)}
+.btn{border:1px solid var(--line);box-shadow:none;transition:border-color .15s,color .15s}
+.btn:hover{border-color:var(--muted)}
+.btn.primary,.btn.primary:active{border-color:var(--like);box-shadow:none}
+.btn.primary:hover{filter:brightness(1.08)}
+.badge,.tag{border:1px solid var(--line)}
+.frame{padding:0;border-radius:24px;overflow:hidden}
+.panel{background:var(--surface);border:1px solid var(--line)}
+.switch{background:var(--base);border:1px solid var(--line)}
+.switch::after{box-shadow:none;top:4px;left:28px}
+.specs div{border:1px solid var(--line)}
+.filters button{border:1px solid var(--line);box-shadow:none}
+.filters button:hover{border-color:var(--muted);color:var(--ink)}
+.filters button[aria-pressed="true"]{border-color:var(--like)}
+.card .thumb,.stage{background:var(--surface)}
+.portrait{padding:0;overflow:hidden}
