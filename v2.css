@@ -1,22 +1,99 @@
-/* Ajouts de la version 2 : le menu a un lien de plus */
-.nav ul a{white-space:nowrap}
+/* Version 2 : retour à l'ancien design (haut noir, pages beige clair, boutons plats en pilule,
+   fonds colorés derrière les visuels). Se charge après style.css et le remplace visuellement.
+   Pour revenir au style de style.css : supprimer le lien vers v2.css dans les pages. */
+
+:root{
+  --night:#0E1014;
+  --paper:#F4F3F0;
+  --base:#F4F3F0;
+  --deep:#0E1014;
+  --ink:#14161B;
+  --soft:#3A3E46;
+  --muted:#5D626C;
+  --muted-dark:#A3A7AF;
+  --line:#DEDCD6;
+  --like:#E8254A;
+  --sand:#E6DAC4;
+  --cool:#DDE3E8;
+  --rose:#F0DADA;
+  --raised:none;--raised-sm:none;--inset:none;
+}
+body{background:var(--paper);color:var(--soft)}
+
+/* Zones sombres : le texte passe en clair */
+.nav,.home-hero,.page-hero,.band,.contact{
+  --ink:#FFFFFF;--soft:#C9CCD2;--muted:#A3A7AF;--line:rgba(255,255,255,.16);
+  background:var(--night);color:var(--soft)
+}
+
+/* Menu */
+.nav{background:rgba(14,16,20,.92);border-bottom:0}
+.nav .brand{color:#fff}
+.nav ul a{color:#fff;opacity:.72;white-space:nowrap;transition:opacity .2s}
+.nav ul a:hover,.nav ul a[aria-current="page"]{opacity:1;color:#fff}
 @media(max-width:600px){.nav ul{gap:16px;font-size:.95rem}}
 
-/* Version 2 : style plat, fond noir, sans relief (neumorphisme retiré) */
-:root{--base:#0E1014;--deep:#08090B;--line:#24272E;--raised:none;--raised-sm:none;--inset:none;--surface:#15181D}
-.nav{background:rgba(14,16,20,.86)}
-.btn{border:1px solid var(--line);box-shadow:none;transition:border-color .15s,color .15s}
-.btn:hover{border-color:var(--muted)}
-.btn.primary,.btn.primary:active{border-color:var(--like);box-shadow:none}
-.btn.primary:hover{filter:brightness(1.08)}
-.badge,.tag{border:1px solid var(--line)}
-.frame{padding:0;border-radius:24px;overflow:hidden}
-.panel{background:var(--surface);border:1px solid var(--line)}
-.switch{background:var(--base);border:1px solid var(--line)}
-.switch::after{box-shadow:none;top:4px;left:28px}
-.specs div{border:1px solid var(--line)}
-.filters button{border:1px solid var(--line);box-shadow:none}
-.filters button:hover{border-color:var(--muted);color:var(--ink)}
-.filters button[aria-pressed="true"]{border-color:var(--like)}
-.card .thumb,.stage{background:var(--surface)}
-.portrait{padding:0;overflow:hidden}
+/* Boutons plats en pilule */
+.btn{border-radius:999px;border:0;padding:.9em 1.5em;background:var(--night);color:#fff;box-shadow:none;transition:transform .2s var(--ease)}
+.btn:hover{transform:translateY(-2px);color:#fff}
+.btn:active{box-shadow:none}
+.home-hero .btn,.page-hero .btn,.band .btn,.contact .btn{background:#fff;color:var(--night)}
+.home-hero .btn:hover,.contact .btn:hover{color:var(--night)}
+.btn.primary,.home-hero .btn.primary{background:var(--like);color:#fff;box-shadow:none}
+.btn.primary:hover{color:#fff}
+.btn.primary:active{box-shadow:none}
+
+.badge{box-shadow:none;background:rgba(255,255,255,.08)}
+
+/* Accueil : photo en plein bord à droite, fondue dans le noir */
+.home-hero{position:relative;overflow:hidden;padding:clamp(72px,10vw,130px) 0 clamp(56px,8vw,100px)}
+.home-hero .wrap{grid-template-columns:minmax(0,1fr)}
+.home-hero .wrap>div{position:relative;z-index:1;max-width:min(640px,56%)}
+.home-hero h1{color:#fff}
+.home-hero .intro{color:var(--muted-dark)}
+.home-hero .frame{position:absolute;top:0;right:0;bottom:0;width:50%;padding:0;border-radius:0;box-shadow:none;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 40%);mask-image:linear-gradient(to right,transparent,#000 40%)}
+.home-hero .frame img{width:100%;height:100%;aspect-ratio:auto;border-radius:0;object-fit:cover;object-position:60% 30%;filter:saturate(.8) brightness(.88)}
+@media(max-width:860px){
+  .home-hero{padding-top:0}
+  .home-hero .frame{position:relative;width:auto;height:58vh;margin:0 calc(-1*var(--pad)) -18vh;max-width:none;
+    -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent);order:-1}
+  .home-hero .wrap{display:flex;flex-direction:column;align-items:stretch}
+  .home-hero .wrap>div{max-width:none}
+}
+
+/* Bloc « Ce que je cherche » */
+.panel{background:#fff;box-shadow:none}
+.switch{width:10px;height:10px;border-radius:50%;background:var(--like);box-shadow:none}
+.switch::after{content:none}
+.specs div{background:var(--paper);box-shadow:none}
+.timeline li::before{background:var(--paper)}
+.proof span{color:var(--soft)}
+
+/* Réalisations */
+.page-hero{padding:clamp(72px,11vw,150px) 0 clamp(48px,6vw,72px)}
+.page-hero h1{color:#fff}
+.page-hero .lede{color:var(--muted-dark)}
+.filters button{border:0;border-radius:999px;padding:.55em 1.1em;background:rgba(255,255,255,.08);color:#fff;box-shadow:none;transition:background .2s}
+.filters button:hover{background:rgba(255,255,255,.16);color:#fff}
+.filters button[aria-pressed="true"]{background:#fff;color:var(--night);box-shadow:none}
+.grid{padding-top:clamp(48px,7vw,90px)}
+.card .thumb{background:var(--sand);box-shadow:none;border-radius:20px}
+.card:nth-child(3n+2) .thumb{background:var(--cool)}
+.card:nth-child(3n) .thumb{background:var(--rose)}
+.card .thumb img{box-shadow:0 30px 50px -24px rgba(20,18,30,.45);transition:transform .5s var(--ease)}
+.card:hover .thumb img{transform:scale(1.04)}
+.tag{box-shadow:none;padding:0;border-radius:0;color:var(--muted);font-weight:600}
+.stage{background:var(--sand);box-shadow:none}
+.stage.cool{background:var(--cool)}
+.stage.rose{background:var(--rose)}
+.stage img.shot,.stage figure img{box-shadow:0 40px 70px -30px rgba(20,18,30,.45),0 2px 6px rgba(20,18,30,.08)}
+.band .phone{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 80px -30px rgba(0,0,0,.8)}
+
+/* À propos */
+.portrait{padding:0;box-shadow:none;overflow:hidden}
+.portrait img{border-radius:26px}
+
+/* Contact */
+.contact h2,.contact .mail{color:#fff}
+.contact .foot{border-top-color:rgba(255,255,255,.16)}
