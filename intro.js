@@ -60,6 +60,7 @@
     .fromTo(".ix-cnt1 .ix-lab", { yPercent: 110 }, { yPercent: 0, duration: .5, ease: "power3.out" }, D + .8)
     .fromTo(c1, { v: 0 }, { v: 8.7, duration: 1, ease: "power2.out", onUpdate: function () { q("#ix-n1").textContent = fr1(c1.v); } }, D + .65)
     .to(".ix-cnt1 .ix-num, .ix-cnt1 .ix-lab", { yPercent: -110, duration: .4, ease: "power3.in" }, D + 1.95)
+    .set(".ix-cnt1", { opacity: 0 }, D + 2.2)
     .set(".ix-cnt2", { opacity: 1 }, D + 2.2)
     .to(".ix-heart", { scale: 1.3, duration: .12, ease: "power2.out", yoyo: true, repeat: 1 }, D + 2.2);
   burst(D + 2.25, .3);

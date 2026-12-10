@@ -237,3 +237,7 @@ figure{margin:0}
   *{animation:none!important;transition:none!important}
   [data-speed],[data-clip]{transform:none!important}
 }
+
+/* Message après un clic sur « M'écrire » (voir script.js) */
+.toast{position:fixed;left:50%;bottom:24px;z-index:100;max-width:min(92vw,520px);padding:14px 20px;border-radius:14px;background:#fff;color:#0E1014;border-left:4px solid #E8254A;font-size:.95rem;line-height:1.4;box-shadow:0 12px 40px rgba(0,0,0,.35);transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
