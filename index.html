@@ -18,6 +18,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="intro.css">
+<script>
+/* Intro animée : une fois par session, sauf si moins d'animations est demandé. ?intro pour la revoir. */
+(function(){try{var f=/[?&]intro\b/.test(location.search);if(!f&&sessionStorage.getItem("introVue"))return;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var r=document.documentElement;r.classList.add("intro-running");setTimeout(function(){if(!window.introDemarree)r.classList.remove("intro-running")},4000)}catch(e){}})();
+</script>
 </head>
 <body>
 <nav class="nav" aria-label="Menu principal"><div class="wrap"><a class="brand" href="index.html">Léo Blondel</a><ul><li><a href="index.html" aria-current="page">Accueil</a></li><li><a href="projets.html">Mes projets</a></li><li><a href="realisations.html">Réalisations</a></li><li><a href="a-propos.html">À propos</a></li></ul></div></nav>
@@ -34,7 +39,7 @@
         <a class="btn" href="realisations.html">Voir mes réalisations</a>
       </div>
     </div>
-    <figure class="frame"><img src="photo-gizeh.jpg" width="560" height="904" alt="Léo Blondel face aux pyramides de Gizeh"></figure>
+    <figure class="frame"><img src="photo-accueil-nuit.jpg" width="840" height="1170" alt="Portrait de Léo Blondel"></figure>
   </div>
 </header>
 
@@ -101,5 +106,7 @@
   </div>
 </section>
 <script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="intro.js"></script>
 </body>
 </html>

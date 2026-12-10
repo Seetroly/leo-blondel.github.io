@@ -14,6 +14,9 @@ En ligne : https://seetroly.github.io/leo-blondel1.github.io/
 ## Fichiers
 
 Toutes les images et vidéos sont à la racine, à côté des pages HTML.
+`photo-accueil-nuit.jpg` est la photo de l'accueil (portrait de face, fond nuit).
+`intro.js` et `intro.css` jouent l'intro animée de l'accueil, une fois par session (GSAP, chargé depuis cdnjs). Ajouter `?intro` à l'adresse pour la revoir. Elle ne se joue pas si le visiteur a demandé moins d'animations.
+
 `apercu.jpg` sert d'image d'aperçu lors d'un partage (LinkedIn, WhatsApp, etc.).
 
 Contact : leo.blondel68@gmail.com

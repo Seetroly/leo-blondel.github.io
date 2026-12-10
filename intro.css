@@ -1,0 +1,31 @@
+/* Intro animée de l'accueil (jouée une fois par session, voir intro.js) */
+html.intro-running{overflow:hidden}
+html.intro-running::after{content:"";position:fixed;inset:0;z-index:999;background:#0E1014}
+html.intro-running .home-hero h1 span,html.intro-running .home-hero .intro,html.intro-running .home-hero .actions{animation-play-state:paused}
+html.intro-running .home-hero .badge,html.intro-running .home-hero .frame{visibility:hidden}
+
+.ix{position:fixed;inset:0;z-index:1000;color:#fff;overflow:hidden;container-type:size;font-family:Archivo,system-ui,sans-serif;--ix-like:#E8254A}
+.ix-bg{position:absolute;inset:0;background:#0E1014}
+.ix-mask{overflow:hidden;display:block;padding:0 .04em}
+.ix-hook{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ix-hook .ix-mask span{display:block;font-weight:800;font-size:9.5cqmin;line-height:1;letter-spacing:-.02em}
+.ix-hook em{font-style:normal;color:var(--ix-like)}
+.ix-heart{position:absolute;left:50%;top:22%;width:14cqmin;translate:-50% -50%;color:var(--ix-like)}
+.ix svg{display:block;width:100%;height:auto;fill:currentColor}
+.ix-b{position:absolute;left:50%;top:22%;width:3.6cqmin;margin:-1.8cqmin 0 0 -1.8cqmin;color:var(--ix-like);opacity:0}
+.ix-ctx{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:3.6cqmin;font-weight:700;padding:0 4cqw}
+.ix-ctx b{color:var(--ix-like);font-weight:800}
+.ix-cnt{position:absolute;left:0;right:0;top:47%;text-align:center}
+.ix-cnt2{opacity:0}
+.ix-num{display:block;font-weight:800;font-size:17cqmin;line-height:.95;letter-spacing:-.02em;font-stretch:80%;font-variation-settings:'wdth' 80;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ix-lab{display:block;margin-top:2.4cqmin;font-size:3.4cqmin;color:#C3C8D0;font-weight:500}
+.ix-wipe{position:absolute;inset:0;background:var(--ix-like);transform:scaleX(0);transform-origin:left center}
+.ix-name{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+.ix-ln{overflow:hidden;display:block;line-height:1;padding:.18em .06em .06em}
+.ix-ln span{display:inline-block;font-weight:800;font-size:9cqmin;text-transform:uppercase;letter-spacing:-.02em;font-variation-settings:'wdth' 110}
+.ix-tags{margin-top:3.5cqmin;display:flex;flex-wrap:wrap;justify-content:center;gap:1.4cqmin;max-width:86cqw}
+.ix-tags .ix-mask{padding:0}
+.ix-tag{display:inline-flex;align-items:center;gap:1.4cqmin;padding:1.3cqmin 2.6cqmin;border-radius:99px;background:rgba(255,255,255,.08);font-size:3cqmin;font-weight:600;white-space:nowrap}
+.ix-dot{width:1.4cqmin;height:1.4cqmin;border-radius:50%;background:var(--ix-like)}
+.ix-skip{position:absolute;right:20px;bottom:20px;font:600 14px Archivo,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(14,16,20,.6);color:#fff;cursor:pointer}
+.ix-skip:focus-visible{outline:3px solid var(--ix-like);outline-offset:2px}
