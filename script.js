@@ -37,4 +37,34 @@
       });
     });
   });
+  // Année du pied de page, mise à jour toute seule
+  var annee = String(new Date().getFullYear());
+  document.querySelectorAll("[data-annee]").forEach(function (el) { el.textContent = annee; });
+
+  // Liens « M'écrire » : sans messagerie configurée (Gmail dans le navigateur, ordinateur
+  // de bureau), mailto: n'ouvre rien. On copie donc aussi l'adresse et on le dit.
+  var toast;
+  function dire(msg) {
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.className = "toast";
+      toast.setAttribute("role", "status");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { toast.classList.remove("on"); }, 4500);
+  }
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener("click", function () {
+      var adresse = a.getAttribute("href").replace(/^mailto:/, "").split("?")[0];
+      var msg = "Adresse copiée : " + adresse + ". Si votre messagerie ne s'ouvre pas, collez-la dans un nouvel e-mail.";
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(adresse).then(function () { dire(msg); }, function () { dire("Mon adresse : " + adresse); });
+      } else {
+        dire("Mon adresse : " + adresse);
+      }
+    });
+  });
 })();
